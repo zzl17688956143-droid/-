@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.pnpm-store/
+.tmp_video_tools/
+tmp/
+video_frames*/
+
+.codex/
+.agents/
+
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
