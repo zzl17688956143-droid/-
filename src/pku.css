@@ -113,9 +113,15 @@ button:focus-visible {
 }
 
 .pku-hero h1 {
-  max-width: 9ch;
+  display: grid;
+  max-width: none;
   font-size: clamp(3.75rem, 7.2vw, 7.5rem);
   line-height: 0.88;
+}
+
+.pku-hero h1 span {
+  display: block;
+  white-space: nowrap;
 }
 
 .pku-lead {

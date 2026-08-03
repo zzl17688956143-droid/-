@@ -17,8 +17,11 @@ function PkuProjectPage() {
 
       <section className="pku-hero">
         <div className="pku-hero-copy">
-          <p className="pku-kicker">CCKS / PKU / 2026</p>
-          <h1>《总在，未完》</h1>
+          <p className="pku-kicker">CCKS / PKU / 2026 · 《总在，未完》</p>
+          <h1 aria-label="《总在，未完》">
+            <span>总在，</span>
+            <span>未完</span>
+          </h1>
           <p className="pku-lead">
             为北京大学“中国电影知识体系与影人年谱长编数智工作坊”创作的 AI 宣传短片。
             它从一张残缺影人卡片出发，把“寻找证据”的过程变成一次进入档案世界的影像旅程。
