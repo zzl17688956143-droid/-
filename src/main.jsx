@@ -553,6 +553,28 @@ function PortfolioPrismBackdrop() {
 }
 
 function SignalWall() {
+  const [selectedCard, setSelectedCard] = useState(null);
+  const playerDialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = playerDialogRef.current;
+    if (!dialog) return;
+
+    if (selectedCard && !dialog.open) {
+      dialog.showModal();
+    }
+
+    if (!selectedCard && dialog.open) {
+      dialog.close();
+    }
+  }, [selectedCard]);
+
+  const closePlayer = () => setSelectedCard(null);
+
+  const closeFromBackdrop = (event) => {
+    if (event.target === event.currentTarget) closePlayer();
+  };
+
   return (
     <section className="signal-section" id="signal">
       <p className="motion-chapter-title signal-chapter-title" aria-hidden="true">SIGNAL</p>
@@ -600,11 +622,52 @@ function SignalWall() {
                   <strong>{card.title}</strong>
                   <small>{card.text}</small>
                 </figcaption>
+                {card.videoSrc ? (
+                  <button
+                    className="signal-card-open"
+                    type="button"
+                    onClick={() => setSelectedCard(card)}
+                    aria-label={`打开 ${card.title} 视频作品`}
+                  >
+                    <span aria-hidden="true">播放作品</span>
+                  </button>
+                ) : null}
               </figure>
             ))}
           </div>
         </div>
       </div>
+      <dialog
+        ref={playerDialogRef}
+        className="signal-video-dialog"
+        aria-labelledby="signal-video-title"
+        onClose={closePlayer}
+        onClick={closeFromBackdrop}
+      >
+        {selectedCard ? (
+          <div className="signal-video-player">
+            <div className="signal-video-player-head">
+              <div>
+                {selectedCard.label ? <p>{selectedCard.label}</p> : null}
+                <h3 id="signal-video-title">{selectedCard.title}</h3>
+              </div>
+              <button className="signal-video-close" type="button" onClick={closePlayer}>
+                关闭
+              </button>
+            </div>
+            <video
+              className="signal-video-full"
+              src={selectedCard.videoSrc}
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+            >
+              抱歉，你的浏览器暂时无法播放此视频。
+            </video>
+          </div>
+        ) : null}
+      </dialog>
     </section>
   );
 }

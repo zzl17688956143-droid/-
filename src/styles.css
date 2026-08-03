@@ -738,6 +738,7 @@ h1 span {
   clip-path: polygon(4% 7%, 97% 1%, 100% 86%, 2% 100%);
   animation: photo-wind 8.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   will-change: transform;
+  pointer-events: auto;
 }
 
 .signal-photo-card::before {
@@ -992,6 +993,126 @@ h1 span {
   font-size: 0.6875rem;
   line-height: 1.36;
   font-weight: 560;
+}
+
+.signal-card-open {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+}
+
+.signal-photo-card .signal-card-open > span {
+  display: grid;
+  place-items: center;
+  min-width: 86px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 999px;
+  background: rgba(5, 6, 7, 0.56);
+  color: rgba(255, 255, 255, 0);
+  font-size: 0.6875rem;
+  font-weight: 760;
+  letter-spacing: 0;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+.signal-photo-card:hover .signal-card-open > span,
+.signal-card-open:focus-visible > span {
+  color: #fff;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.signal-card-open:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+.signal-video-dialog {
+  width: min(1120px, calc(100vw - 64px));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 122, 26, 0.5);
+  border-radius: 12px;
+  background: #090b0d;
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.signal-video-dialog::backdrop {
+  background: rgba(2, 3, 4, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.signal-video-player {
+  background:
+    linear-gradient(118deg, rgba(255, 122, 26, 0.13), transparent 30%),
+    #090b0d;
+}
+
+.signal-video-player-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 20px 16px;
+}
+
+.signal-video-player-head p {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 760;
+}
+
+.signal-video-player-head h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  font-weight: 760;
+}
+
+.signal-video-close {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.signal-video-close:hover,
+.signal-video-close:focus-visible {
+  border-color: var(--accent);
+  background: rgba(255, 122, 26, 0.14);
+}
+
+.signal-video-full {
+  display: block;
+  width: 100%;
+  max-height: min(72vh, 780px);
+  background: #000;
+  object-fit: contain;
 }
 
 .signal-frame-1 {
