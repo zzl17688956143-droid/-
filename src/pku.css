@@ -1,0 +1,385 @@
+:root {
+  color: #f6f3ec;
+  background: #07090b;
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #07090b;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(circle at 77% 18%, rgba(88, 119, 169, 0.14), transparent 23rem),
+    radial-gradient(circle at 18% 30%, rgba(145, 40, 37, 0.16), transparent 28rem),
+    #07090b;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #f0be6a;
+  outline-offset: 4px;
+}
+
+.pku-page {
+  width: min(100% - 48px, 1320px);
+  margin: 0 auto;
+  padding: 20px 0 34px;
+}
+
+.pku-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 0 14px;
+  border: 1px solid rgba(215, 164, 81, 0.32);
+  background: rgba(7, 9, 11, 0.86);
+}
+
+.pku-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pku-brand span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 7px;
+  background: #bf3c35;
+  color: #fff;
+  font-weight: 860;
+}
+
+.pku-brand strong,
+.pku-back,
+.pku-kicker,
+.pku-section-label,
+.pku-film-meta,
+.pku-method-list span,
+.pku-footer {
+  font-size: 0.75rem;
+  font-weight: 760;
+  letter-spacing: 0.04em;
+}
+
+.pku-brand strong {
+  color: rgba(246, 243, 236, 0.88);
+}
+
+.pku-back {
+  color: #f0be6a;
+}
+
+.pku-hero {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.74fr) minmax(520px, 1.26fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+  min-height: calc(100vh - 112px);
+  padding: clamp(72px, 9vw, 136px) clamp(6px, 1vw, 18px);
+}
+
+.pku-kicker,
+.pku-section-label {
+  margin: 0 0 20px;
+  color: #e4a956;
+}
+
+.pku-hero h1,
+.pku-statement h2,
+.pku-method h2,
+.pku-source h2 {
+  margin: 0;
+  color: #fff;
+  font-weight: 860;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.pku-hero h1 {
+  max-width: 9ch;
+  font-size: clamp(3.75rem, 7.2vw, 7.5rem);
+  line-height: 0.88;
+}
+
+.pku-lead {
+  max-width: 36rem;
+  margin: 32px 0 0;
+  color: rgba(246, 243, 236, 0.8);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.pku-credits {
+  display: grid;
+  gap: 0;
+  margin: 42px 0 0;
+}
+
+.pku-credits div {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 18px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(246, 243, 236, 0.16);
+}
+
+.pku-credits div:last-child {
+  border-bottom: 1px solid rgba(246, 243, 236, 0.16);
+}
+
+.pku-credits dt {
+  color: #d6a552;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.pku-credits dd {
+  margin: 0;
+  color: rgba(246, 243, 236, 0.9);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  font-weight: 650;
+}
+
+.pku-film-frame {
+  overflow: hidden;
+  border: 1px solid rgba(229, 181, 102, 0.48);
+  background: #040506;
+  box-shadow: 0 14px 46px rgba(0, 0, 0, 0.34);
+}
+
+.pku-film-meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 14px;
+  color: rgba(246, 243, 236, 0.72);
+  background: linear-gradient(90deg, rgba(159, 34, 36, 0.42), rgba(7, 9, 11, 0.92) 56%, rgba(37, 83, 105, 0.42));
+}
+
+.pku-film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #020304;
+}
+
+.pku-statement,
+.pku-method,
+.pku-source {
+  border-top: 1px solid rgba(246, 243, 236, 0.17);
+}
+
+.pku-statement {
+  display: grid;
+  grid-template-columns: 0.44fr 1.1fr 0.66fr;
+  gap: 28px;
+  padding: clamp(72px, 10vw, 150px) 0;
+}
+
+.pku-statement h2 {
+  max-width: 15ch;
+  font-size: clamp(2.15rem, 4.25vw, 4.9rem);
+  line-height: 1.02;
+}
+
+.pku-statement > p:last-child,
+.pku-source p {
+  margin: 0;
+  color: rgba(246, 243, 236, 0.75);
+  font-size: 1rem;
+  line-height: 1.84;
+  text-wrap: pretty;
+}
+
+.pku-method {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.84fr) minmax(520px, 1.16fr);
+  gap: clamp(42px, 8vw, 150px);
+  padding: clamp(72px, 9vw, 132px) 0;
+}
+
+.pku-method h2 {
+  max-width: 12ch;
+  font-size: clamp(2rem, 3.25vw, 3.8rem);
+  line-height: 1.06;
+}
+
+.pku-method-list {
+  display: grid;
+}
+
+.pku-method-list article {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  column-gap: 16px;
+  padding: 23px 0 25px;
+  border-top: 1px solid rgba(246, 243, 236, 0.17);
+}
+
+.pku-method-list article:last-child {
+  border-bottom: 1px solid rgba(246, 243, 236, 0.17);
+}
+
+.pku-method-list span {
+  grid-row: 1 / span 2;
+  color: #d6a552;
+}
+
+.pku-method-list h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.25rem;
+  letter-spacing: -0.012em;
+}
+
+.pku-method-list p {
+  margin: 10px 0 0;
+  color: rgba(246, 243, 236, 0.72);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.pku-source {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 36px;
+  padding: clamp(62px, 8vw, 112px) 0;
+}
+
+.pku-source h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2rem, 3.3vw, 3.9rem);
+  line-height: 1;
+}
+
+.pku-source p {
+  max-width: 41rem;
+}
+
+.pku-source-link {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid rgba(229, 181, 102, 0.7);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 760;
+  line-height: 46px;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.pku-source-link:hover,
+.pku-source-link:focus-visible {
+  border-color: #f0be6a;
+  background: rgba(214, 165, 82, 0.17);
+}
+
+.pku-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(246, 243, 236, 0.17);
+  color: rgba(246, 243, 236, 0.54);
+}
+
+.pku-footer a {
+  color: #e4a956;
+}
+
+@media (max-width: 980px) {
+  .pku-hero,
+  .pku-method,
+  .pku-statement {
+    grid-template-columns: 1fr;
+  }
+
+  .pku-hero {
+    min-height: auto;
+  }
+
+  .pku-hero h1 {
+    max-width: none;
+  }
+
+  .pku-statement h2,
+  .pku-method h2 {
+    max-width: 16ch;
+  }
+
+  .pku-statement > p:last-child {
+    max-width: 43rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .pku-page {
+    width: min(100% - 28px, 1320px);
+    padding-top: 14px;
+  }
+
+  .pku-brand strong {
+    display: none;
+  }
+
+  .pku-hero {
+    padding: 78px 0 72px;
+  }
+
+  .pku-hero h1 {
+    font-size: clamp(3.5rem, 17vw, 5rem);
+  }
+
+  .pku-credits div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .pku-film-meta {
+    font-size: 0.625rem;
+  }
+
+  .pku-statement,
+  .pku-method,
+  .pku-source {
+    padding: 72px 0;
+  }
+
+  .pku-source {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .pku-footer {
+    font-size: 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
